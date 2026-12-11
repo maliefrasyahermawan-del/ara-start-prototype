@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARA START — Interactive KB ARA Redesign</title>
+<meta name="description" content="Prototipe interaktif ARA START: rebuild pengalaman KB ARA dari daftar sampai trade pertama untuk investor muda 18–30 tahun.">
+<link rel="icon" href="assets/avatar.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6.5H9V21H4.5a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-order" viewBox="0 0 24 24"><path d="M6.2 6h14.3l-2 9H8.1L6.2 3H3"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17.5" cy="19.5" r="1.4"/></symbol>
+    <symbol id="i-pie" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8.5a6 6 0 0 0-12 0c0 6.5-2.5 8-2.5 8h17s-2.5-1.5-2.5-8"/><path d="M10.2 20.5a2 2 0 0 0 3.6 0"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-3.8 8-9.5V5.4L12 2 4 5.4v7.1C4 18.2 12 22 12 22z"/><path d="m8.5 11.5 2.4 2.4 4.6-4.8"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h2L9 3.8h6L16.5 6h2A2.5 2.5 0 0 1 21 8.5v9A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.8" r="3.6"/></symbol>
+    <symbol id="i-face" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 10h.01M15.5 10h.01M8.5 14.5c.9 1.3 2 2 3.5 2s2.6-.7 3.5-2"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 21h18M4 9h16M5 9V7l7-4 7 4v2M6 9v8M10 9v8M14 9v8M18 9v8"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M16 15h2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 5.5v-1a2 2 0 0 0-2-2h-7a4 4 0 0 0-4 4v7a2 2 0 0 0 2 2h1"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15.5 19.8 18l2.2.8-2.2.7-.8 2.5-.8-2.5-2.2-.7 2.2-.8z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 1.8"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1.4-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M8 11h8M8 14.5h5"/></symbol>
+    <symbol id="i-switch" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 15.5"/><path d="M20 20v-4.5h-4.5"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 10h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M2.5 6.5h19V10h-19zM12 6.5V21"/><path d="M12 6.5c-1.8 0-4.5-.4-4.5-2.4A2.1 2.1 0 0 1 12 3.4a2.1 2.1 0 0 1 4.5.7c0 2-2.7 2.4-4.5 2.4z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M8 7h8M8 10.5h5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></symbol>
+    <symbol id="i-finger" viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7v3"/><path d="M12 6a4 4 0 0 0-4 4v4a5 5 0 0 0 .6 2.4"/><path d="M12 9a1.5 1.5 0 0 0-1.5 1.5V15a8 8 0 0 0 1 4"/><path d="M16 10v4a9.5 9.5 0 0 1-2.4 6.3"/><path d="M19 12.5V10a7 7 0 0 0-.7-3"/><path d="M9.5 20.3A9 9 0 0 1 8.5 15v-4.5"/></symbol>
+    <symbol id="i-delete" viewBox="0 0 24 24"><path d="M20 5H9l-6 7 6 7h11a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="m12 9.5 5 5M17 9.5l-5 5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-idcard" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="3"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.4-1.6 1.6-2.4 3-2.4s2.6.8 3 2.4M14 9.5h4.5M14 13h4.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h9M17 18h3"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-7.5 18-3-7.5L3 10.5z"/><path d="M21 3 10.5 13.5"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 7.5-8"/><path d="M15 7h5.5v5.5"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4z"/><path d="M12 9.5v4.5M12 17.2h.01"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9a15 15 0 0 1 18 0M6 12.5a10 10 0 0 1 12 0M9.5 16a5 5 0 0 1 5 0"/><circle cx="12" cy="19" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="ARA START">
+    <span class="brand-word">ARA<span>START</span></span>
+    <span class="brand-sub">KB ARA experience rebuild</span>
+  </a>
+  <div class="top-meta">
+    <span class="top-chip">EUIS 2026 · BCC</span>
+    <span class="top-chip ghost">RawwrNomics</span>
+  </div>
+  <button class="reset-btn" id="resetTop" type="button">Ulangi demo</button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Interactive product prototype</div>
+      <h1>Dari daftar sampai <span class="hl">trade pertama</span>,<br>tanpa menebak-nebak.</h1>
+      <p class="lede">ARA START membangun ulang pengalaman KB ARA untuk investor 18–30 tahun. Semua langkah KYC tetap lengkap — yang berubah adalah urutan, otomatisasi, dan kejelasannya. Coba sendiri di layar ponsel.</p>
+    </div>
+    <div class="hero-stats" aria-label="Target ARA START">
+      <div class="stat"><span class="stat-label">Registrasi → trade</span><span class="stat-value">24<span>%</span> <i>→</i> 43<span>%</span></span></div>
+      <div class="stat"><span class="stat-label">Outreach CAC</span><span class="stat-value">450<span>rb</span> <i>→</i> 238<span>rb</span></span></div>
+      <div class="stat"><span class="stat-label">Rating Play Store</span><span class="stat-value">2,8 <i>→</i> 4,0<span>★</span></span></div>
+    </div>
+  </section>
+
+  <section class="stage">
+    <div class="phone-col">
+      <div class="scenario-bar" aria-label="Skenario demo">
+        <button class="scenario-chip" data-jump="reg1"><span>01</span> Daftar</button>
+        <button class="scenario-chip" data-jump="verify"><span>02</span> Verifikasi</button>
+        <button class="scenario-chip" data-jump="academy"><span>03</span> Academy</button>
+        <button class="scenario-chip" data-jump="funding"><span>04</span> Setor RDN</button>
+        <button class="scenario-chip" data-jump="stock"><span>05</span> Trade</button>
+        <button class="scenario-chip" data-jump="home"><span>06</span> Home</button>
+      </div>
+
+      <div class="phone" id="phone">
+        <div class="phone-sheen"></div>
+        <div class="phone-btn phone-btn-a"></div>
+        <div class="phone-btn phone-btn-b"></div>
+        <div class="phone-btn phone-btn-c"></div>
+        <div class="phone-screen">
+          <div class="statusbar">
+            <span class="status-time">9:41</span>
+            <span class="island"></span>
+            <span class="status-icons">
+              <svg class="sig" viewBox="0 0 18 12" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+              <svg class="wifi" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wifi"/></svg>
+              <svg class="batt" viewBox="0 0 28 14" aria-hidden="true"><rect x="0.7" y="1" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="3" y="3.3" width="18" height="7.4" rx="2" fill="currentColor"/><path d="M25.5 5v4a2.2 2.2 0 0 0 0-4z" fill="currentColor"/></svg>
+            </span>
+          </div>
+
+          <div class="app" id="app" data-current="welcome">
+
+            <!-- SPLASH -->
+            <section class="screen screen-splash" data-screen="splash">
+              <div class="splash-logo">
+                <img src="assets/ara-logo.svg" alt="KB ARA — Asset Reliable Assistant">
+              </div>
+              <div class="splash-foot">
+                <span>Rebuild concept · ARA START</span>
+                <span class="splash-line"></span>
+                <span>KB Valbury Sekuritas</span>
+              </div>
+            </section>
+
+            <!-- WELCOME -->
+            <section class="screen screen-welcome" data-screen="welcome">
+              <div class="welcome-head">
+                <img src="assets/ara-logo.svg" class="welcome-logo" alt="ARA">
+                <span class="tiny-pill">Prototipe ARA START</span>
+              </div>
+              <div class="welcome-visual">
+                <div class="mini-phone">
+                  <div class="mini-phone-top"><span></span><span></span></div>
+                  <div class="mini-chart">
+                    <svg viewBox="0 0 220 90" preserveAspectRatio="none">
+                      <defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00AF4D" stop-opacity=".22"/><stop offset="1" stop-color="#00AF4D" stop-opacity="0"/></linearGradient></defs>
+                      <path d="M0 74 C18 68 24 52 40 56 S64 70 78 58 96 34 112 40 128 52 142 42 158 22 174 28 198 38 220 18 V90 H0Z" fill="url(#wg)"/>
+                      <path d="M0 74 C18 68 24 52 40 56 S64 70 78 58 96 34 112 40 128 52 142 42 158 22 174 28 198 38 220 18" fill="none" stroke="#00AF4D" stroke-width="2.6" stroke-linecap="round"/>
+                    </svg>
+                    <span class="mini-price">+1,48%</span>
+                  </div>
+                  <div class="mini-row"><span class="mini-avatar"></span><span class="mini-lines"><i></i><i></i></span><span class="mini-badge">✓</span></div>
+                  <div class="mini-row"><span class="mini-dot"></span><span class="mini-lines"><i></i><i></i></span><span class="mini-badge soft">Rp</span></div>
+                </div>
+                <span class="float-badge fb1"><svg class="ic"><use href="#i-shield"/></svg> e-KYC Dukcapil</span>
+                <span class="float-badge fb2"><svg class="ic"><use href="#i-bank"/></svg> RDN KB Bank</span>
+                <span class="float-badge fb3"><svg class="ic"><use href="#i-book"/></svg> Paper trading</span>
+              </div>
+              <div class="welcome-copy">
+                <h2>Investasimu, dimulai tanpa ragu.</h2>
+                <p>Daftar ±5 menit, verifikasi otomatis, dan tetap bisa belajar sambil menunggu. Semua langkah KYC sesuai OJK.</p>
+                <button class="btn primary" data-go="reg1">Mulai daftar <svg class="ic"><use href="#i-arrow"/></svg></button>
+                <button class="btn ghost" data-go="login">Saya sudah punya akun</button>
+                <button class="link-btn" data-go="home">Jelajahi aplikasi dulu</button>
+              </div>
+              <div class="reg-trust">
+                <svg class="ic"><use href="#i-shield"/></svg>
+                <span>Berizin &amp; diawasi OJK · Data dilindungi UU PDP 27/2022</span>
+              </div>
+            </section>
+
+            <!-- LOGIN -->
+            <section class="screen screen-login" data-screen="login">
+              <div class="flow-head">
+                <button class="icon-btn" data-go="welcome" aria-label="Kembali"><svg class="ic"><use href="#i-left"/></svg></button>
+                <span class="flow-head-title">Masuk akun</span>
+                <span class="head-spacer"></span>
+              </div>
+              <div class="login-wrap">
+                <img src="assets/ara-logo.svg" class="login-logo" alt="ARA">
+                <div class="segmented mode-seg" role="tablist">
+                  <button class="seg active" data-seg="pro" type="button">Pro</button>
+                  <button class="seg" data-seg="beginner" type="button">Pemula</button>
+                </div>
+                <label class="field">
+                  <span>Kode nasabah</span>
+                  <input id="loginUser" type="text" value="ARA2026" autocomplete="username">
+                </label>
+                <label class="field">
+                  <span>Kata sandi</span>
+                  <div class="input-wrap">
+                    <input id="loginPass" type="password" value="demo1234" autocomplete="current-password">
+                    <button class="eye-btn" type="button" data-act="togglePass" aria-label="Lihat kata sandi"><svg class="ic"><use href="#i-eye"/></svg></button>
+                  </div>
+                </label>
+                <label class="check"><input type="checkbox" checked> <span>Simpan kode nasabah</span></label>
+                <button class="btn primary" data-act="doLogin">Masuk</button>
+                <p class="login-help">Belum punya akun? <button class="link-inline" data-go="reg1">Daftar di sini</button></p>
+                <button class="link-btn" data-act="loginFinger"><svg class="ic"><use href="#i-finger"/></svg> Masuk dengan biometrik</button>
+                <p class="micro">Demo · gunakan data apa pun, lalu masukkan PIN untuk melanjutkan.</p>
+              </div>
+              <div class="login-version">KB ARA · v2.0 · Prototipe</div>
+            </section>
+
+            <!-- REG 1 -->
+            <section class="screen screen-flow" data-screen="reg1">
+              <div class="flow-head">
+                <button class="icon-btn" data-back aria-label="Kembali"><svg class="ic"><use href="#i-left"/></svg></button>
+                <div class="step-dots"><span class="on"></span><span></span><span></span></div>
+                <span class="step-count">1/3</span>
+              </div>
+              <div class="flow-body">
+                <div class="eyebrow-sm">Langkah 1 · Data pribadi</div>
+                <h2>Kenalan dulu, yuk.</h2>
+                <p class="muted">Isi sesuai KTP. Data hanya dipakai untuk pembukaan rekening efek.</p>
+                <label class="field"><span>Nama lengkap</span><input id="inpName" type="text" value="Alif Rasya" autocomplete="name"></label>
+                <label class="field"><span>Nomor HP / WhatsApp</span><input id="inpPhone" type="tel" value="0812 3456 7890" autocomplete="tel"></label>
+                <label class="field"><span>Email</span><input id="inpEmail" type="email" value="alif@telkomuniversity.ac.id" autocomplete="email"></label>
+                <label class="field"><span>Kode kampus <em>opsional</em></span><input id="inpCampus" type="text" value="TELKOM26" placeholder="Contoh: TELKOM26" maxlength="12"></label>
+                <button class="suggest-chip" type="button" data-act="fillCampus"><svg class="ic"><use href="#i-sparkle"/></svg> Gunakan TELKOM26 · Telkom University</button>
+                <div class="campus-preview hidden" id="campusPreview">
+                  <div class="cp-icon"><svg class="ic"><use href="#i-gift"/></svg></div>
+                  <div><b>Misi Kampus aktif</b><span>Belajar → simulasi → deposit → trade pertama. Reward voucher fee Rp25.000.</span></div>
+                </div>
+                <label class="check"><input type="checkbox" id="consent" checked> <span>Saya setuju Syarat &amp; Ketentuan serta pemrosesan data pribadi.</span></label>
+                <button class="btn primary" data-act="reg1Next">Lanjut ke e-KYC <svg class="ic"><use href="#i-arrow"/></svg></button>
+                <p class="micro">Tidak ada langkah KYC yang dilewati. Verifikasi elektronik mengikuti POJK 8/2023.</p>
+              </div>
+            </section>
+
+            <!-- REG 2 KTP -->
+            <section class="screen screen-flow" data-screen="reg2">
+              <div class="flow-head">
+                <button class="icon-btn" data-go="reg1" aria-label="Kembali"><svg class="ic"><use href="#i-left"/></svg></button>
+                <div class="step-dots"><span class="on"></span><span class="on"></span><span></span></div>
+                <span class="step-count">2/3</span>
+              </div>
+              <div class="flow-body">
+                <div class="eyebrow-sm">Langkah 2 · Smart Verify</div>
+                <h2>Foto e-KTP kamu</h2>
+                <p class="muted">OCR membaca datamu, lalu NIK dicek langsung ke Dukcapil. Bukan antrean manual.</p>
+                <div class="scan-frame" id="ktpFrame">
+                  <div class="ktp-card">
+                    <div class="ktp-head">PROVINSI JAWA BARAT<small>KARTU TANDA PENDUDUK</small></div>
+                    <div class="ktp-main">
+                      <div class="ktp-photo"></div>
+                      <div class="ktp-data">
+                        <span class="kd-label">NIK</span><b class="kd-nik">3273 •••• •••• 0001</b>
+                        <span class="kd-label">Nama</span><b id="ktpName">ALIF RASYA</b>
+                        <span class="kd-label">Tempat / Tgl lahir</span><b>BANDUNG, 02 MAY 2004</b>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="scan-line"></div>
+                  <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+                </div>
+                <ul class="checklist hidden" id="ktpChecks">
+                  <li data-i="0"><span class="cl-ic spinner"></span><span>Membaca e-KTP (OCR)</span></li>
+                  <li data-i="1"><span class="cl-ic spinner"></span><span>NIK cocok dengan Dukcapil</span></li>
+                  <li data-i="2"><span class="cl-ic spinner"></span><span>Nama &amp; tanggal lahir sesuai</span></li>
+                </ul>
+                <button class="btn primary" data-act="scanKtp" id="ktpBtn">Ambil foto &amp; baca KTP</button>
+                <button class="link-btn" data-act="skipKtp">Gunakan data demo</button>
+                <p class="micro">Di aplikasi nyata, kamera memindai KTP asli. Prototipe ini memakai data contoh.</p>
+              </div>
+            </section>
+
+            <!-- REG 3 LIVENESS -->
+            <section class="screen screen-flow" data-screen="reg3">
+              <div class="flow-head">
+                <button class="icon-btn" data-go="reg2" aria-label="Kembali"><svg class="ic"><use href="#i-left"/></svg></button>
+                <div class="step-dots"><span class="on"></span><span class="on"></span><span></span></div>
+                <span class="step-count">2/3</span>
+              </div>
+              <div class="flow-body">
+                <div class="eyebrow-sm">Langkah 2 · Face match</div>
+                <h2>Verifikasi wajah</h2>
+                <p class="muted">Pastikan wajah terlihat jelas. Liveness memastikan kamu hadir saat verifikasi.</p>
+                <div class="face-frame" id="faceFrame">
+                  <div class="face-ring"></div>
+                  <div class="face-icon"><svg class="ic"><use href="#i-face"/></svg></div>
+                  <span class="face-hint" id="faceHint">Posisikan wajah di dalam lingkaran</span>
+                </div>
+                <ul class="checklist hidden" id="faceChecks">
+                  <li><span class="cl-ic spinner"></span><span>Kedipkan mata terdeteksi</span></li>
+                  <li><span class="cl-ic spinner"></span><span>Face match 99,2% dengan e-KTP</span></li>
+                </ul>
+                <button class="btn primary" data-act="faceScan" id="faceBtn">Mulai deteksi wajah</button>
+                <button class="link-btn" data-act="skipFace">Gunakan data demo</button>
+              </div>
+            </section>
+
+            <!-- REG 4 SIGNATURE -->
+            <section class="screen screen-flow" data-screen="reg4">
+              <div class="flow-head">
+                <button class="icon-btn" data-go="reg3" aria-label="Kembali"><svg class="ic"><use href="#i-left"/></svg></button>
+                <div class="step-dots"><span class="on"></span><span class="on"></span><span class="on"></span></div>
+                <span class="step-count">3/3</span>
+              </div>
+              <div class="flow-body">
+                <div class="eyebrow-sm">Langkah 3 · Tanda tangan</div>
+                <h2>Tanda tangan elektronik</h2>
+                <p class="muted">Tersertifikasi PSrE — menggantikan foto tanda tangan yang dicocokkan manual.</p>
+                <div class="sign-wrap">
+                  <canvas id="signCanvas" width="600" height="260" aria-label="Area tanda tangan"></canvas>
+                  <span class="sign-hint">Tanda tangan di sini</span>
+                  <button class="sign-clear" type="button" data-act="clearSign">Hapus</button>
+                </div>
+                <label class="check"><input type="checkbox" id="signConsent" checked> <span>Saya menyetujui syarat pembukaan rekening dan pemrosesan data pribadi.</span></label>
+                <button class="btn primary" data-act="submitSign">Kirim &amp; verifikasi</button>
+                <button class="link-btn" data-act="demoSign">Gunakan tanda tangan demo</button>
+                <p class="micro">Data biometrik diproses dengan persetujuan eksplisit dan retensi terbatas (UU PDP 27/2022).</p>
+              </div>
+            </section>
+
+            <!-- VERIFY -->
+            <section class="screen screen-flow screen-verify" data-screen="verify">
+              <div class="flow-head">
+                <button class="icon-btn" data-go="home" aria-label="Tutup"><svg class="ic"><use href="#i-x"/></svg></button>
+                <span class="flow-head-title">Smart Verify</span>
+                <span class="head-spacer"></span>
+              </div>
+              <div class="verify-wrap">
+                <div class="verify-badge"><svg class="ic"><use href="#i-shield"/></svg><span class="ping"></span></div>
+                <h2 id="verifyTitle">Memeriksa datamu…</h2>
+                <p class="muted" id="verifySub">Semua pengecekan berjalan real-time. Tanpa antrean manual.</p>
+                <div class="verify-checks" id="verifyChecks">
+                  <div class="vcheck" data-i="0"><span class="vc-ic"></span><span><b>OCR &amp; NIK</b><small>Dukcapil</small></span><em>Menunggu</em></div>
+                  <div class="vcheck" data-i="1"><span class="vc-ic"></span><span><b>Liveness &amp; face match</b><small>Licensed e-KYC</small></span><em>Menunggu</em></div>
+                  <div class="vcheck" data-i="2"><span class="vc-ic"></span><span><b>Nama rekening</b><small>Pre-validation KB Bank</small></span><em>Menunggu</em></div>
+                  <div class="vcheck" data-i="3"><span class="vc-ic"></span><span><b>Screening PEP &amp; DTTOT</b><small>Compliance</small></span><em>Menunggu</em></div>
+                </div>
+                <div class="verify-progress"><span id="verifyBar"></span></div>
+                <div class="verify-note" id="verifyNote">Risiko rendah &amp; data lengkap → keputusan otomatis. Kasus bertanda masuk analis dengan SLA ≤ 4 jam kerja.</div>
+                <div class="verify-actions" id="verifyActions"></div>
+                <p class="micro">CDD lengkap tetap dijalankan: identifikasi, verifikasi, profil risiko, dan screening.</p>
+              </div>
+            </section>
+
+            <!-- TRACKER -->
+            <section class="screen" data-screen="tracker">
+              <div class="flow-head">
+                <button class="icon-btn" data-back aria-label="Kembali"><svg class="ic"><use href="#i-left"/></svg></button>
+                <span class="flow-head-title">Status akun</span>
+                <span class="head-spacer"></span>
+              </div>
+              <div class="tracker-wrap">
+                <div class="tracker-title">
+                  <div>
+                    <div class="eyebrow-sm">Trust &amp; Track</div>
+                    <h2>Semua terlihat,<br>tidak ada yang menggantung.</h2>
+                  </div>
+                  <span class="status-pill" id="trackerBadge">Dalam peninjauan</span>
+                </div>
+                <div class="timeline" id="timeline"></div>
+                <div id="trackerCta"></div>
+                <button class="support-row" data-go="support">
+                  <span class="support-ic"><svg class="ic"><use href="#i-msg"/></svg></span>
+                  <span><b>Ada kendala?</b><small>Chat support &amp; lihat tiket dalam aplikasi</small></span>
+                  <svg class="ic"><use href="#i-right"/></svg>
+                </button>
+                <p class="micro">Status &amp; timestamp di prototipe ini disimulasikan untuk demonstrasi.</p>
+              </div>
+            </section>
+
+            <!-- ACADEMY -->
+            <section class="screen" data-screen="academy">
+              <div class="screen-head">
+                <button class="icon-btn" data-back aria-label="Kembali"><svg class="ic"><use href="#i-left"/></svg></button>
+                <div><span class="eyebrow-sm">Academy While You Wait</span><h2>Belajar sambil menunggu</h2></div>
+                <span class="head-spacer"></span>
+              </div>
+              <div class="scroll-body">
+                <div class="academy-hero">
+                  <div class="ah-top"><span class="tiny-pill dark">Misi Kampus</span><span class="ah-code">TELKOM26</span></div>
+                  <b>Telkom University</b>
+                  <p>4 langkah dari belajar sampai trade pertama.</p>
+                  <div class="progress-line"><span id="missionBar"></span></div>
+                  <div class="ah-foot"><span id="missionText">0 dari 4 selesai</span><span class="ah-reward" id="missionReward">Reward Rp25rb</span></div>
+                </div>
+                <div class="academy-stats">
+                  <div><span class="as-num" id="moduleDoneCount">0</span><span class="as-lab">modul selesai</span></div>
+                  <div><span class="as-num">3</span><span class="as-lab">hari streak</span></div>
+                  <div><span class="as-num">10<span>mnt</span></span><span class="as-lab">per modul</span></div>
+                </div>
+                <div class="section-title"><h3>Modul 10 menit</h3><span class="link-label" data-sheet="academyInfo">Kenapa?</span></div>
+                <div id="moduleList" class="module-list"></div>
+                <div class="paper-card">
+                  <div class="pc-head">
+                    <div><span class="tiny-pill">Paper trading</span><b>Latihan tanpa uang sungguhan</b></div>
+                    <svg class="ic"><use href="#i-chart"/></svg>
+                  </div>
+                  <div class="pc-balance"><small>Saldo virtual</small><b>Rp10.000.000</b></div>
+                  <div class="pc-chart">
+                    <svg viewBox="0 0 260 60" preserveAspectRatio="none">
+                      <path d="M0 46 C20 42 30 30 48 36 S76 50 94 40 120 18 142 26 170 38 190 28 224 12 260 20" fill="none" stroke="#131313" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <button class="btn dark" data-act="paperTrade">Coba beli saham virtual</button>
+                </div>
+                <p class="note-card"><svg class="ic"><use href="#i-info"/></svg> Paper trading langsung aktif setelah data dikirim — tanpa menunggu KYC selesai.</p>
+              </div>
+            </section>
+
+            <!-- FUNDING -->
+            <section class="screen" data-screen="funding">
+              <div class="flow-head">
+                <button class="icon-btn" data-back aria-label="Kembali"><svg class="ic"><use href="#i-left"/></svg></button>
+                <span class="flow-head-title">Buka RDN &amp; setor</span>
+                <span class="head-spacer"></span>
+              </div>
+              <div class="scroll-body">
+                <div class="funding-head">
+                  <div class="eyebrow-sm">Top-up Instant</div>
+                  <h2>Satu alur. Dana langsung terlihat.</h2>
+                  <p class="muted">Buka RDN KB Bank tanpa keluar aplikasi, lalu setor lewat virtual account yang direkonsiliasi otomatis.</p>
+                </div>
+                <div class="section-title"><h3>Bank RDN</h3><span class="tag-soft">KB Bank direkomendasikan</span></div>
+                <div class="bank-list" id="bankList">
+                  <button class="bank-opt selected" data-bank="KB Bank" type="button">
+                    <span class="bank-logo kb">KB</span>
+                    <span class="bank-info"><b>KB Bank</b><small>Satu grup · pembukaan RDN instan</small></span>
+                    <span class="radio"></span>
+                  </button>
+                  <button class="bank-opt" data-bank="BCA" type="button">
+                    <span class="bank-logo bca">BCA</span>
+                    <span class="bank-info"><b>BCA</b><small>Virtual account · rekonsiliasi otomatis</small></span>
+                    <span class="radio"></span>
+                  </button>
+                  <button class="bank-opt" data-bank="Permata" type="button">
+                    <span class="bank-logo permata">P</span>
+                    <span class="bank-info"><b>Permata</b><small>Virtual account · rekonsiliasi otomatis</small></span>
+                    <span class="radio"></span>
+                  </button>
+                </div>
+                <div class="rdn-panel hidden" id="rdnPanel">
+                  <div class="success-line"><svg class="ic"><use href="#i-check"/></svg> RDN berhasil dibuat</div>
+                  <div class="rdn-row"><span>Nomor RDN</span><b id="rdnNumber">8800 1234 5678 9012</b><button class="copy-btn" data-act="copyRdn" aria-label="Salin"><svg class="ic"><use href="#i-copy"/></svg></button></div>
+                  <div class="rdn-row"><span>Virtual account</span><b id="vaNumber">8810 0823 4567 8901</b><button class="copy-btn" data-act="copyVa" aria-label="Salin"><svg class="ic"><use href="#i-copy"/></svg></button></div>
+                  <div class="va-note"><svg class="ic"><use href="#i-info"/></svg> Transfer ke VA ini dari bank mana pun. Dana masuk otomatis — tanpa kirim screenshot ke admin.</div>
+                </div>
+                <button class="btn primary" data-act="openRdn" id="openRdnBtn">Buka RDN dalam 1 alur</button>
+                <div class="deposit-box">
+                  <div class="section-title"><h3>Setoran pertama</h3><span class="tag-soft">Tanpa minimum</span></div>
+                  <div class="amount-chips" id="amountChips">
+                    <button class="amount-chip" data-amount="100000">Rp100rb</button>
+                    <button class="amount-chip selected" data-amount="1000000">Rp1jt</button>
+                    <button class="amount-chip" data-amount="500000">Rp500rb</button>
+                    <button class="amount-chip" data-amount="2500000">Rp2,5jt</button>
+                  </div>
+                  <label class="field compact"><span>Nominal</span><input id="inpAmount" type="text" value="1.000.000" inputmode="numeric"></label>
+                  <div class="auto-topup">
+                    <div class="at-icon"><svg class="ic"><use href="#i-wallet"/></svg></div>
+                    <div class="at-copy"><b>Auto top-up gajian</b><small>Opsional · dari KB Bank •• 8821</small></div>
+                    <button class="toggle" id="autoTopup" type="button" role="switch" aria-checked="false"><span></span></button>
+                  </div>
+                  <button class="btn primary" data-act="deposit">Setor sekarang <svg class="ic"><use href="#i-arrow"/></svg></button>
+                  <p class="micro">Setiap pembelian saham tetap dikonfirmasi olehmu. Auto top-up hanya memindahkan dana ke RDN.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- DEPOSIT TRACKER -->
+            <section class="screen screen-deposit" data-screen="deposit">
+              <div class="flow-head">
+                <button class="icon-btn" data-go="funding" aria-label="Kembali"><svg class="ic"><use href="#i-left"/></svg></button>
+                <span class="flow-head-title">Setoran</span>
+                <span class="head-spacer"></span>
+              </div>
+              <div class="deposit-wrap">
+                <div class="deposit-ring" id="depositRing">
+                  <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="dr-bg"/><circle cx="60" cy="60" r="52" class="dr-fg" id="drFg"/></svg>
+                  <div class="dr-center"><small>Setoran</small><b id="depositAmount">Rp1.000.000</b><span id="depositStatus">Menunggu dana</span></div>
+                </div>
+                <h2 id="depositTitle">Virtual account aktif</h2>
+                <p class="muted" id="depositSub">Transfer ke VA <b>8810 0823 4567 8901</b>. Dana akan masuk otomatis.</p>
+                <div class="deposit-steps" id="depositSteps">
+                  <div class="dstep done"><span class="ds-ic"><svg class="ic"><use href="#i-check"/></svg></span><div><b>Virtual account dibuat</b><small>KB Bank · otomatis</small></div></div>
+                  <div class="dstep active" data-step="wait"><span class="ds-ic"></span><div><b>Menunggu transfer</b><small>Transfer dari bank mana pun</small></div></div>
+                  <div class="dstep" data-step="recv"><span class="ds-ic"></span><div><b>Dana diterima</b><small>Rekonsiliasi otomatis</small></div></div>
+                  <div class="dstep" data-step="bal"><span class="ds-ic"></span><div><b>Saldo RDN diperbarui</b><small>Langsung terlihat di portfolio</small></div></div>
+                </div>
+                <div class="deposit-live" id="depositLive"><span class="live-dot"></span> Live tracker · tanpa screenshot ke admin</div>
+                <div id="depositActions"></div>
+                <p class="micro">Simulasi: dana dikreditkan beberapa detik setelah kamu menekan setor.</p>
+              </div>
+            </section>
+
+            <!-- HOME -->
+            <section class="screen screen-home" data-screen="home">
+              <div class="app-header">
+                <button class="avatar-btn" data-sheet="profile" aria-label="Profil"><img src="assets/avatar.png" alt=""></button>
+                <img class="header-logo" src="assets/ara-logo.svg" alt="ARA">
+                <button class="icon-btn bell" data-sheet="notif" aria-label="Notifikasi"><svg class="ic"><use href="#i-bell"/></svg><span class="bell-dot"></span></button>
+              </div>
+              <div class="home-body" id="homeBody"></div>
+            </section>
+
+            <!-- WATCHLIST -->
+            <section class="screen" data-screen="watchlist">
+              <div class="screen-head">
+                <div><span class="eyebrow-sm">Pantau</span><h2>Watchlist</h2></div>
+                <button class="icon-btn" data-sheet="addStock" aria-label="Tambah saham"><svg class="ic"><use href="#i-plus"/></svg></button>
+              </div>
+              <div class="scroll-body">
+                <div class="segmented filter-seg" id="watchFilter">
+                  <button class="seg active" data-filter="all">Semua</button>
+                  <button class="seg" data-filter="bank">Bank</button>
+                  <button class="seg" data-filter="tech">Teknologi</button>
+                </div>
+                <div id="watchList" class="stock-list"></div>
+                <button class="add-row" data-sheet="addStock"><svg class="ic"><use href="#i-plus"/></svg> Tambah saham ke watchlist</button>
+                <div class="section-title"><h3>Jelajahi saham lain</h3><span class="tag-soft">Untuk pemula</span></div>
+                <div id="exploreList" class="stock-list"></div>
+                <p class="micro">Watchlist kembali hadir dan tersimpan — termasuk setelah update aplikasi.</p>
+              </div>
+            </section>
+
+            <!-- STOCK -->
+            <section class="screen" data-screen="stock">
+              <div class="flow-head">
+                <button class="icon-btn" data-back aria-label="Kembali"><svg class="ic"><use href="#i-left"/></svg></button>
+                <span class="flow-head-title">Detail saham</span>
+                <button class="icon-btn" data-act="toggleStar" id="stockStar" aria-label="Watchlist"><svg class="ic"><use href="#i-star"/></svg></button>
+              </div>
+              <div class="scroll-body" id="stockBody"></div>
+            </section>
+
+            <!-- ORDER -->
+            <section class="screen" data-screen="order">
+              <div class="flow-head">
+                <button class="icon-btn" data-back aria-label="Kembali"><svg class="ic"><use href="#i-left"/></svg></button>
+                <span class="flow-head-title">Beli saham</span>
+                <span class="head-spacer"></span>
+              </div>
+              <div class="scroll-body" id="orderBody"></div>
+            </section>
+
+            <!-- PORTFOLIO -->
+            <section class="screen" data-screen="portfolio">
+              <div class="screen-head">
+                <div><span class="eyebrow-sm">Portfolio</span><h2>Asetmu</h2></div>
+                <button class="icon-btn" data-sheet="portfolioInfo" aria-label="Info"><svg class="ic"><use href="#i-info"/></svg></button>
+              </div>
+              <div class="scroll-body" id="portfolioBody"></div>
+            </section>
+
+            <!-- PRODUCTS -->
+            <section class="screen" data-screen="products">
+              <div class="screen-head">
+                <div><span class="eyebrow-sm">Jelajahi</span><h2>Produk</h2></div>
+                <button class="icon-btn" data-sheet="productInfo" aria-label="Info"><svg class="ic"><use href="#i-info"/></svg></button>
+              </div>
+              <div class="scroll-body">
+                <div class="product-hero">
+                  <span class="tiny-pill dark">Sesuai profil pemula</span>
+                  <h3>Mulai kecil,<br>belajar bertahap.</h3>
+                  <p>Produk yang cocok untuk langkah pertama, tanpa istilah yang bikin bingung.</p>
+                </div>
+                <div class="product-grid">
+                  <button class="product-card" data-sheet="reksadana"><span class="prod-ic amber"><svg class="ic"><use href="#i-pie"/></svg></span><b>Reksadana</b><small>Mulai dari Rp10rb</small><svg class="ic arrow"><use href="#i-right"/></svg></button>
+                  <button class="product-card" data-sheet="obligasi"><span class="prod-ic green"><svg class="ic"><use href="#i-doc"/></svg></span><b>Obligasi ritel</b><small>Kupon tetap</small><svg class="ic arrow"><use href="#i-right"/></svg></button>
+                  <button class="product-card" data-sheet="kompetisi"><span class="prod-ic ink"><svg class="ic"><use href="#i-gift"/></svg></span><b>KB Kompetisi</b><small>Saldo virtual</small><svg class="ic arrow"><use href="#i-right"/></svg></button>
+                  <button class="product-card" data-sheet="screener"><span class="prod-ic soft"><svg class="ic"><use href="#i-sliders"/></svg></span><b>Screener</b><small>Kembali hadir</small><svg class="ic arrow"><use href="#i-right"/></svg></button>
+                </div>
+                <div class="section-title"><h3>Untuk kamu</h3><span class="tag-soft">Mode Pemula</span></div>
+                <div class="learn-list">
+                  <button class="learn-row" data-go="academy"><span class="learn-ic"><svg class="ic"><use href="#i-book"/></svg></span><span><b>Apa itu lot saham?</b><small>3 menit · dasar</small></span><svg class="ic"><use href="#i-right"/></svg></button>
+                  <button class="learn-row" data-go="academy"><span class="learn-ic green"><svg class="ic"><use href="#i-play"/></svg></span><span><b>Simulasi beli pertama</b><small>Paper trading</small></span><svg class="ic"><use href="#i-right"/></svg></button>
+                </div>
+              </div>
+            </section>
+
+            <!-- TRADE SUCCESS -->
+            <section class="screen screen-success" data-screen="success">
+              <div class="confetti" id="confetti"></div>
+              <div class="success-wrap">
+                <div class="success-check"><svg class="ic"><use href="#i-check"/></svg></div>
+                <div class="eyebrow-sm">Trade pertama</div>
+                <h2 id="successTitle">Pembelian berhasil.</h2>
+                <p class="muted" id="successSub">1 lot BBCA sudah masuk ke portfolio kamu.</p>
+                <div class="success-card" id="successCard"></div>
+                <div class="review-card" id="reviewCard">
+                  <b>Momen sukses — tanpa insentif.</b>
+                  <p>Bantu investor muda lain dengan menilai KB ARA?</p>
+                  <div class="stars" id="reviewStars">
+                    <button data-star="1" aria-label="1 bintang">★</button><button data-star="2" aria-label="2 bintang">★</button><button data-star="3" aria-label="3 bintang">★</button><button data-star="4" aria-label="4 bintang">★</button><button data-star="5" aria-label="5 bintang">★</button>
+                  </div>
+                  <small>Prompt muncul setelah aksi sukses, sesuai kebijakan Play Store.</small>
+                </div>
+                <div class="mission-claim" id="missionClaim"></div>
+                <button class="btn primary" data-go="portfolio">Lihat portfolio</button>
+                <button class="btn ghost" data-go="home">Kembali ke Home</button>
+              </div>
+            </section>
+
+            <!-- SUPPORT -->
+            <section class="screen" data-screen="support">
+              <div class="flow-head">
+                <button class="icon-btn" data-back aria-label="Kembali"><svg class="ic"><use href="#i-left"/></svg></button>
+                <span class="flow-head-title">Bantuan &amp; status</span>
+                <span class="head-spacer"></span>
+              </div>
+              <div class="support-wrap">
+                <div class="ticket-card">
+                  <div class="tc-top"><span class="status-pill green" id="supportStatus">Verifikasi</span><small>#ARA-2601</small></div>
+                  <b>Status akun &amp; setoran</b>
+                  <p id="supportLive">Lihat riwayat dan status terkini di satu tempat.</p>
+                  <button class="link-inline" data-go="tracker">Buka status tracker</button>
+                </div>
+                <div class="chat-box">
+                  <div class="chat-head"><span class="cs-avatar">AR</span><div><b>ARA Care</b><small>Balasan ±2 menit · jam kerja</small></div><span class="online-dot"></span></div>
+                  <div class="chat-log" id="chatLog">
+                    <div class="bubble in">Hai! Aku ARA Care. Ada yang bisa dibantu soal akun atau setoranmu?</div>
+                  </div>
+                  <div class="quick-chips">
+                    <button data-quick="Cek status verifikasi">Cek status verifikasi</button>
+                    <button data-quick="Setoran belum masuk">Setoran belum masuk</button>
+                  </div>
+                  <form class="chat-input" id="chatForm">
+                    <input id="chatInput" type="text" placeholder="Tulis pesan…" autocomplete="off">
+                    <button type="submit" aria-label="Kirim"><svg class="ic"><use href="#i-send"/></svg></button>
+                  </form>
+                </div>
+                <p class="micro">Support dalam aplikasi dengan tiket dan status — bukan email yang tidak dibalas.</p>
+              </div>
+            </section>
+
+            <!-- PIN OVERLAY -->
+            <div class="overlay pin-overlay" id="pinOverlay" aria-hidden="true">
+              <div class="pin-card">
+                <button class="icon-btn close-pin" data-act="closePin" aria-label="Tutup"><svg class="ic"><use href="#i-x"/></svg></button>
+                <div class="pin-icon"><svg class="ic"><use href="#i-lock"/></svg></div>
+                <h3>Masukkan PIN</h3>
+                <p>6 digit · demo</p>
+                <div class="pin-dots" id="pinDots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="keypad" id="keypad">
+                  <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+                  <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+                  <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+                  <button class="key-fp" data-key="fp" aria-label="Biometrik"><svg class="ic"><use href="#i-finger"/></svg></button>
+                  <button data-key="0">0</button><button class="key-del" data-key="del" aria-label="Hapus"><svg class="ic"><use href="#i-delete"/></svg></button>
+                </div>
+                <button class="link-btn" data-act="pinForgot">Lupa PIN?</button>
+              </div>
+            </div>
+
+            <!-- BIOMETRIC / APP SWITCH OVERLAY -->
+            <div class="overlay bio-overlay" id="bioOverlay" aria-hidden="true">
+              <div class="bio-card">
+                <span class="tiny-pill">Reliable Core</span>
+                <h3 id="bioTitle">Selamat datang kembali</h3>
+                <p id="bioSub">Kamu pindah aplikasi. Sesi tetap aman — cukup biometrik, tanpa login ulang.</p>
+                <button class="finger-btn" id="fingerBtn" aria-label="Verifikasi biometrik"><svg class="ic"><use href="#i-finger"/></svg><span class="fp-ring"></span></button>
+                <small id="bioHint">Ketuk untuk memverifikasi</small>
+                <button class="link-btn" data-act="closeBio">Nanti saja</button>
+              </div>
+            </div>
+
+            <!-- SHEET -->
+            <div class="sheet-backdrop" id="sheetBackdrop"></div>
+            <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-hidden="true">
+              <div class="sheet-grab"></div>
+              <button class="sheet-close" data-act="closeSheet" aria-label="Tutup"><svg class="ic"><use href="#i-x"/></svg></button>
+              <div id="sheetContent"></div>
+            </div>
+
+            <!-- TOAST -->
+            <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-ic"><svg class="ic"><use href="#i-check"/></svg></span><span id="toastText"></span></div>
+
+            <!-- TABBAR -->
+            <nav class="tabbar" id="tabbar" aria-label="Navigasi utama">
+              <button class="tab active" data-tab="home"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></button>
+              <button class="tab" data-tab="watchlist"><svg class="ic"><use href="#i-star"/></svg><span>Watchlist</span></button>
+              <button class="tab" data-tab="stock"><svg class="ic"><use href="#i-chart"/></svg><span>Saham</span></button>
+              <button class="tab" data-tab="order"><svg class="ic"><use href="#i-order"/></svg><span>Order</span></button>
+              <button class="tab" data-tab="portfolio"><svg class="ic"><use href="#i-pie"/></svg><span>Portfolio</span></button>
+              <button class="tab" data-tab="products"><svg class="ic"><use href="#i-grid"/></svg><span>Produk</span></button>
+            </nav>
+
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="phone-caption">Klik, geser, dan coba semua alur. Data demo hanya tersimpan di sesi ini.</p>
+    </div>
+
+    <aside class="rail">
+      <div class="rail-card journey-card">
+        <div class="rail-head"><span class="eyebrow-sm">Demo journey</span><span class="rail-count" id="journeyCount">1 / 6</span></div>
+        <div class="journey" id="journey">
+          <button data-jump="reg1"><span>01</span>Daftar</button>
+          <button data-jump="verify"><span>02</span>Verifikasi</button>
+          <button data-jump="academy"><span>03</span>Academy</button>
+          <button data-jump="funding"><span>04</span>Setor RDN</button>
+          <button data-jump="stock"><span>05</span>Trade</button>
+          <button data-jump="home"><span>06</span>Home</button>
+        </div>
+      </div>
+
+      <div class="rail-card info-card">
+        <div class="rail-head"><span class="eyebrow-sm">Layar saat ini</span><span class="pillar-pill" id="infoPillar">Welcome</span></div>
+        <h3 id="infoTitle">Investasimu, dimulai tanpa ragu.</h3>
+        <p id="infoDesc">Entry point yang menenangkan: satu janji jelas, dua jalur masuk, dan rasa aman lewat izin OJK.</p>
+        <div class="info-split">
+          <div class="info-block before"><span>Masalah lama</span><ul id="infoBefore"></ul></div>
+          <div class="info-block after"><span>Di ARA START</span><ul id="infoAfter"></ul></div>
+        </div>
+      </div>
+
+      <div class="rail-card status-card">
+        <div class="rail-head"><span class="eyebrow-sm">Status demo</span><button class="mini-reset" data-act="reset">Reset</button></div>
+        <div class="live-rows">
+          <div class="live-row"><span>Smart Verify</span><b id="liveKyc">Belum</b></div>
+          <div class="live-row"><span>RDN &amp; dana</span><b id="liveRdn">Belum</b></div>
+          <div class="live-row"><span>Trade pertama</span><b id="liveTrade">Belum</b></div>
+        </div>
+        <div class="metric-strip">
+          <div><b>24% → 43%</b><span>konversi</span></div>
+          <div><b>-47%</b><span>CAC</span></div>
+          <div><b>≤4 jam</b><span>SLA kasus</span></div>
+        </div>
+      </div>
+
+      <div class="rail-card pillars-card">
+        <div class="rail-head"><span class="eyebrow-sm">Coba pilar ARA START</span></div>
+        <div class="pillar-list">
+          <button data-jump="reg1"><span class="pl-letter">S</span><span><b>Smart Verify</b><small>e-KYC otomatis, transparan</small></span><svg class="ic"><use href="#i-arrow"/></svg></button>
+          <button data-jump="funding"><span class="pl-letter">T</span><span><b>Top-up Instant</b><small>RDN &amp; VA satu alur</small></span><svg class="ic"><use href="#i-arrow"/></svg></button>
+          <button data-jump="academy"><span class="pl-letter">A</span><span><b>Academy While You Wait</b><small>Latihan selama KYC</small></span><svg class="ic"><use href="#i-arrow"/></svg></button>
+          <button data-jump="home"><span class="pl-letter">R</span><span><b>Reliable Core</b><small>Biometrik, no force logout</small></span><svg class="ic"><use href="#i-arrow"/></svg></button>
+          <button data-jump="support"><span class="pl-letter">T</span><span><b>Trust &amp; Track</b><small>Status, support, rating</small></span><svg class="ic"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+
+      <div class="rail-note">
+        <svg class="ic"><use href="#i-info"/></svg>
+        <span>Prototipe konsep untuk EUIS 2026. Bukan aplikasi resmi KB Valbury Sekuritas. Seluruh angka pasar bersifat ilustratif.</span>
+      </div>
+    </aside>
+  </section>
+
+  <section class="pillars-section">
+    <div class="section-intro">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Five pillars</div>
+      <h2>Satu rebuild, lima akar masalah.</h2>
+      <p>Setiap pilar menjawab satu kebocoran yang nyata di journey hari ini — bukan sekadar mengganti tampilan.</p>
+    </div>
+    <div class="pillar-cards">
+      <article class="pillar-card">
+        <span class="pc-letter">S</span>
+        <h3>Smart Verify</h3>
+        <p>OCR KTP, Dukcapil, liveness, e-signature PSrE, cek nama rekening di awal, screening PEP/DTTOT. Kasus bersih lolos otomatis; kasus bertanda ke analis dengan SLA ≤4 jam.</p>
+        <button class="link-inline" data-jump="reg1">Coba alurnya →</button>
+      </article>
+      <article class="pillar-card">
+        <span class="pc-letter">T</span>
+        <h3>Top-up Instant</h3>
+        <p>RDN KB Bank dibuka dalam alur yang sama, setoran lewat virtual account, rekonsiliasi otomatis, live tracker, dan auto top-up gajian opsional.</p>
+        <button class="link-inline" data-jump="funding">Coba funding →</button>
+      </article>
+      <article class="pillar-card">
+        <span class="pc-letter">A</span>
+        <h3>Academy While You Wait</h3>
+        <p>Paper trading dan modul 10 menit aktif segera setelah data dikirim. Beginner Mode menjaga alur beli 3 langkah; Pro Mode tetap utuh.</p>
+        <button class="link-inline" data-jump="academy">Masuk academy →</button>
+      </article>
+      <article class="pillar-card">
+        <span class="pc-letter">R</span>
+        <h3>Reliable Core</h3>
+        <p>Kembali dari background memakai biometrik, bukan logout paksa. State aplikasi disimpan, rilis lewat regression QA dan staged rollout 5% → 20% → 100%.</p>
+        <button class="link-inline" data-act="demoBio">Simulasikan app switch →</button>
+      </article>
+      <article class="pillar-card">
+        <span class="pc-letter">T</span>
+        <h3>Trust &amp; Track</h3>
+        <p>Tracker status, tiket support dalam aplikasi, atribusi CAC per kampus, dan review prompt hanya setelah momen sukses — tanpa insentif.</p>
+        <button class="link-inline" data-jump="support">Buka support →</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div>
+      <span class="eyebrow-light">ARA START · RawrrNomics</span>
+      <h2>Buat niat baik jadi trade pertama.</h2>
+      <p>Konversi registrasi ke trade naik dari 24% ke 43% tanpa mengurangi satu pun langkah KYC — dengan budget Rp7,8 miliar yang dicairkan bertahap.</p>
+    </div>
+    <button class="btn dark big" data-act="restart">Mulai demo dari awal</button>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>ARA START — prototipe konsep untuk EUIS 2026 Business Case Competition.</span>
+  <span>Tidak berafiliasi dengan KB Valbury Sekuritas. Data pasar ilustratif.</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
